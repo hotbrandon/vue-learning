@@ -1,0 +1,48 @@
+import AssignmentList from './AssignmentList.js'
+import AssignmentCreate from './AssignmentCreate.js'
+
+export default {
+    components: {
+        AssignmentList,
+        AssignmentCreate,
+    },
+    template: `
+    <div>
+        <AssignmentList :assignments="inProgressAssignments" title="In Progress" />
+        <AssignmentList :assignments="completedAssignments" title="Completed" />
+    </div>
+    <assignment-create @add-assignment="addAssignment" ></assignment-create>
+    `,
+    data() {
+        return {
+            newAssignment:'',
+            assignments:[
+                {id: 1, name: "read vue.js books", complete: false },
+                {id: 2, name: "read golang books", complete: false },
+                {id: 3, name: "study stock quotes", complete: false },
+                {id: 4, name: "pick up kids", complete: false },
+            ],
+        }
+    },
+
+    computed:{
+        inProgressAssignments(){
+            return this.assignments.filter(assignment => !assignment.complete)
+        },
+        completedAssignments(){
+            return this.assignments.filter(assignment => assignment.complete)
+        }
+    },
+     methods: {
+        addAssignment(assignment){
+            this.assignments.push({
+                id: this.assignments.length + 1,
+                name: assignment,
+                complete: false,
+        })
+           
+        }
+            
+    }
+
+}
