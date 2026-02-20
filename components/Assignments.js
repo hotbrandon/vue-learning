@@ -17,10 +17,11 @@ export default {
         return {
             newAssignment:'',
             assignments:[
-                {id: 1, name: "read vue.js books", complete: false },
-                {id: 2, name: "read golang books", complete: false },
-                {id: 3, name: "study stock quotes", complete: false },
+                {id: 1, name: "read vue.js books", complete: false, tags:['vue', 'js'] },
+                {id: 2, name: "read golang books", complete: false, tags:['go']},
+                {id: 3, name: "study stock quotes", complete: false, tags:['stock'] },
                 {id: 4, name: "pick up kids", complete: false },
+                {id: 5, name: "grocery shopping", complete: false, tags:[] },
             ],
         }
     },
@@ -39,7 +40,7 @@ export default {
                 id: this.assignments.length + 1,
                 name: assignment,
                 complete: false,
-        })
+            })
            
         }
             
